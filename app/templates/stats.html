@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Link stats</title>
+</head>
+<body>
+  <h1>Link stats</h1>
+  {% if links %}
+  <table>
+    <thead>
+      <tr><th>Short code</th><th>Original URL</th><th>Clicks</th></tr>
+    </thead>
+    <tbody>
+      {% for link in links %}
+      <tr>
+        <td>{{ link.short_code }}</td>
+        <td>{{ link.original_url }}</td>
+        <td>{{ link.click_count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No links yet</p>
+  {% endif %}
+</body>
+</html>
