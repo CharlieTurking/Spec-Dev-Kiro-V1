@@ -31,7 +31,7 @@ TARGETS=(
   # demo 01
   scratch
   # demo 03
-  .kiro/steering/python-conventions.md
+  .kiro/steering/python-conventions.md .kiro/steering/test-conventions.md
   # demo 04
   .kiro/settings/mcp.json session.json
   # demo 06
