@@ -4,6 +4,11 @@ Two-day, 200-level course. Source agenda: `docs/Course_Agenda_Spec_Driven_Agenti
 
 Students build their own apps in the labs: a weather app (Day 1, greenfield) and a micro-blogging app (Day 2, brownfield). The instructor demos use a different app, the **URL shortener** (Python, FastAPI, SQLite), so students are not copying the instructor. The URL shortener is greenfield on Day 1 and becomes the brownfield app on Day 2.
 
+## Git notes
+You're on demo-built now. To go back to a clean baseline, run git checkout main, which removes the built code from your working folder.
+
+To restore the built app later, run git checkout demo-built, or git checkout demo-built -- app tests requirements.txt .gitignore to bring just the code into main.
+
 ## Demo schedule
 
 Demo minutes come from the Demo column of the agenda.

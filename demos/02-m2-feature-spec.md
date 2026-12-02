@@ -50,5 +50,6 @@ Open `http://localhost:8000/stats` in a Windows browser. Run `pytest` if the tes
 
 ## Discussion prompts
 - Which part of the spec would you change?
+"A home page at / with a form to shorten a URL, shows the new short link, and links to the stats page. Add basic styling to the stats page."
 - What would have been missing if you had gone straight to code?
 - When is a spec overkill?

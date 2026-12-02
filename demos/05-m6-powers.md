@@ -3,7 +3,7 @@
 Takeaway: a Power bundles documentation, steering and optionally MCP servers, so Kiro gets expert context for a tool on demand.
 
 ## Setup
-- Decide which Power to install before class. Open the Powers panel in Kiro and pick one that fits the URL shortener or the lab (for example a testing, database or AWS Power). Write its name here: ______
+- Decide which Power to install before class. Open the Powers panel in Kiro and pick one that fits the URL shortener or the lab (for example a testing, database or AWS Power). Write its name here: "Build AWS infrastructure with CDK and CloudFormation"
 - Test the install once ahead of time. Powers and their keywords change, so check what is available on the day.
 - No Powers are installed in this workspace by default.
 

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run pytest on Python save",
+      "trigger": "PostFileSave",
+      "description": "Runs the test suite whenever a Python file is saved.",
+      "matcher": "\\.py$",
+      "action": {
+        "type": "command",
+        "command": ".venv/bin/pytest -q"
+      }
+    }
+  ]
+}
