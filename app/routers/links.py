@@ -3,12 +3,12 @@ import sqlite3
 from typing import Callable
 
 from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from app.db import get_conn
 from app.deps import get_code_generator
 from app.schemas import CreateLinkRequest, ErrorResponse, LinkResponse
-from app.service import CollisionExhaustedError, create_link, get_link
+from app.service import CollisionExhaustedError, create_link, delete_link, get_link
 
 router = APIRouter()
 
@@ -56,3 +56,19 @@ def get_link_endpoint(
         created_at=record.created_at,
         click_count=record.click_count,
     )
+
+
+@router.delete(
+    "/api/links/{short_code}",
+    status_code=204,
+    response_class=Response,
+    responses={404: {"model": ErrorResponse}},
+)
+def delete_link_endpoint(
+    short_code: str,
+    conn: sqlite3.Connection = Depends(get_conn),
+) -> Response:
+    """Delete a link; 204 on success, 404 if the short code is unknown."""
+    if not delete_link(conn, short_code):
+        return JSONResponse(status_code=404, content={"detail": "link not found"})
+    return Response(status_code=204)

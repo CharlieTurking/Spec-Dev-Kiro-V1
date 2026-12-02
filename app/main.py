@@ -23,8 +23,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="URL Shortener", lifespan=lifespan)
 
-# links and stats must be registered before redirect so that /api/... and
-# /stats are not captured by /{short_code}.
+
+@app.get("/health")
+def health() -> dict[str, str]:
+    """Return a static liveness status."""
+    return {"status": "ok"}
+
+
+# health, links and stats must be registered before redirect so that /health,
+# /api/... and /stats are not captured by /{short_code}.
 app.include_router(links.router)
 app.include_router(stats.router)
 app.include_router(redirect.router)

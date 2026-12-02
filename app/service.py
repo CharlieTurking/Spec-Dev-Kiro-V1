@@ -84,6 +84,13 @@ def record_click(conn: sqlite3.Connection, short_code: str) -> LinkRecord | None
     return get_link(conn, short_code)
 
 
+def delete_link(conn: sqlite3.Connection, short_code: str) -> bool:
+    """Delete a link by short code; return False if it does not exist."""
+    cur = conn.execute("DELETE FROM links WHERE short_code = ?", (short_code,))
+    conn.commit()
+    return cur.rowcount > 0
+
+
 def list_links(conn: sqlite3.Connection) -> list[LinkRecord]:
     rows = conn.execute(
         f"SELECT {_COLUMNS} FROM links ORDER BY created_at, rowid"
